@@ -1,0 +1,6 @@
+packages:
+  - name: sourcefrog/cargo-mutants@v27.1.0
+  - name: sourcefrog/cargo-mutants
+    version: v26.0.0
+  - name: sourcefrog/cargo-mutants
+    version: v24.11.1

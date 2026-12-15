@@ -96465,6 +96465,75 @@ packages:
           - linux
           - darwin
   - type: github_release
+    repo_owner: sourcefrog
+    repo_name: cargo-mutants
+    description: ":zombie: Inject bugs and see if your tests catch them"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 23.12.1")
+        no_asset: true
+      - version_constraint: semver("<= 24.11.1")
+        asset: cargo-mutants-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: github_release
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            format: zip
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 25.0.0")
+        no_asset: true
+      - version_constraint: semver("<= 26.0.0")
+        asset: cargo-mutants-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        rosetta2: true
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        overrides:
+          - goos: windows
+            format: zip
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 26.1.2")
+        no_asset: true
+      - version_constraint: "true"
+        asset: cargo-mutants-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        rosetta2: true
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        overrides:
+          - goos: windows
+            format: zip
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+  - type: github_release
     repo_owner: sourcegraph
     repo_name: src-cli
     description: Sourcegraph CLI
